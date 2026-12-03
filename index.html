@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision TD Hyperfréquences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de révision clair et sérieux, d'étudiant à étudiant.
+   IDEA: un poster de labo d'hyperfréquences : bandeau oxford, panneaux blancs, résultats en magenta.
+   PICTURE: une abaque de Smith tracée en direct où un point tourne sur son cercle |Γ| (l'idée centrale du cours).
+   COLOUR and TYPE: oxford #0b1f4b, blanc, magenta #e0115f pour les résultats ; Red Hat Display + Red Hat Text.
+   LAYOUT: bandeau titre + abaque, onglets TD sticky, fiche formules puis exos en cartes à corrigé dépliable. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#070f26);--card:light-dark(#fff,#0e1a3a);--ink:light-dark(#0b1f4b,#e6ebf7);--mute:light-dark(#53608a,#9ea9c9);
+--line:light-dark(#d9deec,#1f2d55);--ox:#0b1f4b;--mg:#e0115f;--mgt:light-dark(#fde7ef,#3a0f26);--ok:light-dark(#0f7a52,#4fd3a0);
+--sol:light-dark(#f6f8fd,#0a1530);--warn:light-dark(#fff6e0,#2b2410);--warnb:light-dark(#c98a00,#e0b040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.hero{background:var(--ox);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px) 0}
+.hin{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;text-wrap:balance}
+.hero p{color:#c7d0ea;max-width:52ch;margin:14px 0 0}
+.hero .stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 26px;font-size:14px;color:#c7d0ea}
+.hero .stats b{display:block;font:700 26px "Red Hat Display";color:#fff}
+#heroSmith{aspect-ratio:1;max-height:330px;justify-self:center;width:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--ox);border-top:1px solid #1c3270;padding:0 max(5vw,16px)}
+nav .in{max-width:1180px;margin:auto;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#c7d0ea;text-decoration:none;padding:13px 16px;font:700 15px "Red Hat Display";border-bottom:3px solid transparent;display:flex;gap:8px;align-items:center;min-height:48px}
+nav a small{font:500 12px "Red Hat Text";opacity:.8}
+nav a[aria-current]{color:#fff;border-color:var(--mg)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:28px max(5vw,16px) 60px}
+.td{display:none}.td.on{display:block}
+.tdh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.tdh h2{font-size:clamp(28px,4vw,40px)}
+.tdh .sub{color:var(--mute);margin-top:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px "Red Hat Text";color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mg)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 22px}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+details.fiche{background:var(--ox);color:#e9eefb;border-radius:14px;padding:4px 22px;margin-bottom:28px}
+details.fiche>summary{font:700 19px "Red Hat Display";padding:14px 0;cursor:pointer;color:#fff}
+.fiche .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;padding-bottom:18px}
+.fiche h4{color:#ff7aa8;font-size:15px;margin:12px 0 4px}
+.fiche ul{margin:0;padding-left:18px}.fiche li{margin:3px 0}
+.fiche mjx-container{color:#fff}
+h3.sec{font-size:22px;margin:34px 0 14px;padding-top:6px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,28px);margin-bottom:16px}
+.ex.done{border-color:var(--ok)}
+.exh{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}
+.exh h4{font-size:18px}
+.exh label{flex:none;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer;min-height:32px}
+.exh input{width:18px;height:18px;accent-color:var(--ok)}
+.en ol,.en ul{padding-left:22px;margin:6px 0}.en li{margin:4px 0}
+.en p{margin:6px 0}
+details.sol{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.sol>summary{cursor:pointer;font:700 15px "Red Hat Display";color:var(--mg);min-height:36px;display:flex;align-items:center;list-style:none}
+details.sol>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mgt);margin-right:8px}
+details.sol[open]>summary::before{content:"−"}
+details.sol[open]>summary span::after{content:" (masquer)";font-weight:400;color:var(--mute)}
+.body{background:var(--sol);border-radius:10px;padding:14px 18px;margin-top:8px}
+.body p{margin:8px 0}.body ol{padding-left:22px}
+.st{font-weight:700;color:var(--mute);font-size:13px;margin-top:14px}
+.r{display:inline-block;background:var(--mgt);color:var(--ink);font-weight:700;padding:2px 8px;border-radius:6px;margin:2px 0}
+.key{background:var(--mgt);border-radius:10px;padding:10px 16px;margin-top:12px}
+.key b:first-child{color:var(--mg);font-family:"Red Hat Display"}
+.key ul{margin:4px 0;padding-left:20px}
+.warn{background:var(--warn);border:1px dashed var(--warnb);border-radius:10px;padding:10px 16px;margin-top:12px;font-size:15px}
+.warn b:first-child{color:var(--warnb)}
+.fig{margin:12px 0;overflow-x:auto}.fig svg{display:block;width:100%;max-width:560px;height:auto}
+.fig.w svg{max-width:620px}.fig.s svg{max-width:420px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.figs .fig svg{max-width:100%}
+.cap{font-size:13px;color:var(--mute);margin-top:2px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:14px}
+.chain span{border:1.5px solid currentColor;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.chain .amp{clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%);padding-right:22px;background:var(--sol)}
+.chain i{font-style:normal;color:var(--mute)}
+table{border-collapse:collapse;font-size:15px;margin:8px 0}td,th{padding:5px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-family:"Red Hat Display";text-align:right}td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.svgt{font:12px "Red Hat Text";fill:var(--ink)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 40px}
+@media(max-width:760px){.hin{grid-template-columns:1fr}#heroSmith{max-height:230px;order:-1}}
+@media(prefers-reduced-motion:reduce){#runner{display:none}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<header class="hero"><div class="hin">
+<div>
+<h1>Hyperfréquences 1 : les TD au propre</h1>
+<p>Chaque exo avec son énoncé, puis un corrigé dépliable : la démarche, les résultats et les pièges à éviter. Essaie d'abord, déplie ensuite, puis coche « maîtrisé ».</p>
+<div class="stats"><div><b>4</b>TD</div><div><b id="nEx">–</b>exercices</div><div><b id="nDone">0</b>maîtrisés</div></div>
+</div>
+<svg id="heroSmith" viewBox="0 0 320 320" aria-label="Abaque de Smith"></svg>
+</div></header>
+<nav><div class="in">
+<a href="#td1">TD 1 <small>Notions de base</small></a>
+<a href="#td2">TD 2 <small>Lignes sans pertes</small></a>
+<a href="#td3">TD 3 <small>Lignes avec pertes</small></a>
+<a href="#td5">TD 5 <small>Abaque de Smith</small></a>
+</div></nav>
+<main>
+
+<!-- ======================= TD1 ======================= -->
+<section class="td" id="s-td1">
+<div class="tdh"><div><h2>TD 1 : Notions de base</h2><div class="sub">dB/dBm, incertitudes, propagation, densité de puissance</div></div>
+<div class="tools"><button data-all="open">Tout déplier</button><button data-all="close">Tout replier</button></div></div>
+<div class="prog"><i></i></div>
+<details class="fiche" open><summary>Fiche formules TD 1</summary><div class="grid">
+<div><h4>Niveaux absolus</h4><ul>
+<li>$P_{\text{dBm}} = 10\log_{10}\dfrac{P}{1\,\text{mW}}$ et $P_{\text{dBW}} = 10\log_{10}\dfrac{P}{1\,\text{W}}$</li>
+<li>$V_{\text{dBmV}} = 20\log_{10}\dfrac{V}{1\,\text{mV}}$, avec un <b>20</b> pour une tension</li>
+<li>$P = \dfrac{V_{\text{eff}}^2}{R}$ donc $V_{\text{eff}} = \sqrt{P R}$</li>
+<li>Repères : 0 dBm = 1 mW, 30 dBm = 1 W, +3 dB ≈ ×2, +10 dB = ×10</li></ul></div>
+<div><h4>Gains et chaînes</h4><ul>
+<li>$G_{\text{dB}} = 10\log\dfrac{P_s}{P_e}$ et $G_{v,\text{dB}} = 20\log\dfrac{V_s}{V_e}$</li>
+<li>Chaîne : $P_s(\text{dBm}) = P_e(\text{dBm}) + \sum G_i(\text{dB})$, une atténuation comptant comme un gain négatif</li>
+<li>Câble : $A_{\text{tot}} = A_{\text{dB/m}} \times \ell$</li></ul>
+<h4>Incertitudes</h4><ul>
+<li>dB ↔ relatif : $\Delta_{\text{dB}} = 10\log\left(1+\dfrac{u}{P}\right)$, $\dfrac{u}{P} = 10^{\Delta/10}-1$</li>
+<li>Chaîne : on <b>somme quadratiquement les incertitudes relatives</b>, puis on repasse en dB</li></ul></div>
+<div><h4>Propagation</h4><ul>
+<li>$v = \dfrac{c}{\sqrt{\varepsilon_r}}$, $\lambda = \dfrac{v}{f}$, $\tau = \dfrac{L}{v} = \dfrac{L\sqrt{\varepsilon_r}}{c}$</li>
+<li>$c = 3\cdot10^8$ m/s, $\varepsilon_0 = 8{,}85\cdot10^{-12}$ F/m</li></ul>
+<h4>Énergie et puissance d'une OEM</h4><ul>
+<li>Électrique : $w_e = \tfrac12\varepsilon_0\varepsilon_r E^2$ ; OEM totale (élec. + magn., égales) : $w = \varepsilon_0\varepsilon_r E^2$</li>
+<li>Densité de puissance : $S = v\,w$ (dans l'air $S = E^2/Z_0$, $Z_0 \approx 377\,\Omega$)</li>
+<li>Source isotrope : $S = \dfrac{P}{4\pi r^2}$</li></ul></div>
+</div></details>
+
+<h3 class="sec">Unités usuelles</h3>
+<article class="ex" data-id="1-1"><div class="exh"><h4>Exo 1 : dBm et dBmV</h4></div>
+<div class="en"><p>La puissance mesurée en sortie d'une ligne de transmission d'impédance caractéristique 50 Ω est de 0,05 mW. Calculer le niveau de puissance en dBm, ainsi que la tension efficace correspondante en dBmV.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">Niveau en dBm</p>
+\[P_{\text{dBm}} = 10\log_{10}\frac{0{,}05\ \text{mW}}{1\ \text{mW}} = \boxed{-13{,}0\ \text{dBm}}\]
+<p class="st">Tension efficace</p>
+\[P = \frac{V_s^2}{R} \Rightarrow V_s = \sqrt{P R} = \sqrt{0{,}05\cdot10^{-3}\times 50} = 0{,}05\ \text{V} = 50\ \text{mV}\]
+\[V_{\text{dBmV}} = 20\log_{10}\frac{50\ \text{mV}}{1\ \text{mV}} = \boxed{34{,}0\ \text{dBmV}}\]
+<div class="key"><b>À retenir</b><ul><li>On prend <b>10 log</b> pour une puissance et <b>20 log</b> pour une tension, puisque $P \propto V^2$.</li><li>Pense à convertir les mW en W dans $\sqrt{PR}$.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-2"><div class="exh"><h4>Exo 2 : dBm vers W</h4></div>
+<div class="en"><p>À quelles valeurs en W correspondent des puissances de 10 dBm et de −10 dBm ? Est-il correct de chiffrer une incertitude en dBm ?</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[P = 1\ \text{mW}\times 10^{P_{\text{dBm}}/10}\]
+<p>$10\ \text{dBm} = 10\ \text{mW} = $ <span class="r">0,01 W</span> et $-10\ \text{dBm} = 0{,}1\ \text{mW} = $ <span class="r">10⁻⁴ W</span></p>
+<p><b>Non, ce n'est pas correct.</b> Le dBm est un <i>niveau absolu</i> (référencé à 1 mW). Une incertitude est un <i>rapport</i> (relatif), donc elle s'exprime en <b>dB</b> : on écrit $P = 10\ \text{dBm} \pm 0{,}3\ \text{dB}$.</p>
+<div class="key"><b>Piège classique</b><ul><li>On peut faire dBm + dB = dBm, mais dBm + dBm n'a aucun sens.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-3"><div class="exh"><h4>Exo 3 : incertitude dB → mW</h4></div>
+<div class="en"><p>On donne une valeur mesurée avec son incertitude sous la forme $P = 4{,}54\ \text{dBm} \pm 0{,}41\ \text{dB}$. Donner la valeur mesurée avec son incertitude en mW.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">Idée : une incertitude en dB, c'est un facteur multiplicatif</p>
+\[P = P_0\left(1 \pm \frac{u_P}{P}\right) \Rightarrow P_{\text{dBm}} = \underbrace{10\log\frac{P_0}{1\,\text{mW}}}_{4{,}54\ \text{dBm}} \;\pm\; \underbrace{10\log\left(1+\frac{u_P}{P}\right)}_{0{,}41\ \text{dB}}\]
+<p class="st">Valeur centrale</p>
+\[P_0 = 1\ \text{mW}\times10^{4{,}54/10} = 2{,}84\ \text{mW}\]
+<p class="st">Incertitude</p>
+\[\frac{u_P}{P} = 10^{0{,}41/10} - 1 = 9{,}9\,\% \Rightarrow u_P = 0{,}099\times2{,}84 = 0{,}28\ \text{mW}\]
+<p><span class="r">P = 2,84 mW ± 0,28 mW</span></p>
+<div class="key"><b>À retenir</b><ul><li>Pour être rigoureux, l'intervalle est un peu asymétrique : $10^{-0{,}041}-1 = -9{,}0\,\%$, ce qui donne −0,26 mW en bas et +0,28 mW en haut. On garde en général la valeur haute (majorante).</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-3b"><div class="exh"><h4>Exo 3 bis : mW → dBm ± dB</h4></div>
+<div class="en"><p>Écrire $50\ \text{mW} \pm 7\ \text{mW}$ en dBm.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[P_0 = 10\log 50 = 16{,}99\ \text{dBm},\qquad \frac{u_P}{P} = \frac{7}{50} = 14\,\% \Rightarrow 10\log(1{,}14) = 0{,}57\ \text{dB}\]
+<p><span class="r">P = 16,99 dBm ± 0,57 dB</span></p>
+</div></details></article>
+
+<h3 class="sec">Gain et pertes</h3>
+<article class="ex" data-id="1-4"><div class="exh"><h4>Exo 1 : atténuateur</h4></div>
+<div class="en"><p>Une puissance de 1 W est envoyée dans un atténuateur 16 dB. Quelle est la puissance en sortie ?</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[P_e = 10\log\frac{1000\ \text{mW}}{1\ \text{mW}} = 30\ \text{dBm},\qquad G = -16\ \text{dB}\]
+\[P_s = P_e + G = 30 - 16 = 14\ \text{dBm} = 10^{1{,}4}\ \text{mW}\]
+<p><span class="r">P<sub>s</sub> = 14 dBm = 25,1 mW</span></p>
+</div></details></article>
+
+<article class="ex" data-id="1-5"><div class="exh"><h4>Exo 2 : câble coaxial RG213U</h4></div>
+<div class="en"><p>L'atténuation du câble coaxial RG213U est de 19 dB/100 m à 1,5 GHz. Sachant que la puissance à l'entrée est $P_e = 2$ W, calculer la puissance à la sortie $P_s$ en dBm et en W pour un câble d'une longueur de 10 m.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[P_e = 10\log\frac{2000}{1} = 33{,}0\ \text{dBm},\qquad A = \frac{19}{100}\times10 = 1{,}9\ \text{dB} \Rightarrow G = -1{,}9\ \text{dB}\]
+\[P_s = 33{,}0 - 1{,}9 = 31{,}1\ \text{dBm}\]
+<p><span class="r">P<sub>s</sub> = 31,1 dBm = 1,29 W</span></p>
+<div class="key"><b>À retenir</b><ul><li>L'atténuation en dB est <b>proportionnelle à la longueur</b>. C'est tout l'intérêt des dB.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-6"><div class="exh"><h4>Exo 3 : gain d'un amplificateur</h4></div>
+<div class="en"><p>On mesure, dans un amplificateur avec des impédances d'entrée et de sortie de 50 Ω, une puissance à l'entrée $P_e = 100$ mW et une puissance de sortie $P_s = 3{,}2$ W.</p>
+<ol type="a"><li>Calculer le gain en dB de l'amplificateur.</li><li>Déterminer les tensions d'entrée $V_e$ et de sortie $V_s$.</li><li>Calculer le gain en tension en unité linéaire et en dB. Le comparer au gain en puissance.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">(a)</p>\[G = 10\log\frac{3{,}2}{0{,}1} = 10\log 32 = \boxed{15{,}1\ \text{dB}}\]
+<p class="st">(b)</p>\[V_e = \sqrt{0{,}1\times50} = 2{,}24\ \text{V},\qquad V_s = \sqrt{3{,}2\times50} = 12{,}6\ \text{V}\]
+<p class="st">(c)</p>\[g_v = \frac{V_s}{V_e} = \sqrt{32} = 5{,}66,\qquad G_v = 20\log 5{,}66 = \boxed{15{,}1\ \text{dB}}\]
+<p>On obtient $G_v(\text{dB}) = G(\text{dB})$.</p>
+<div class="key"><b>À retenir</b><ul><li>$G_v(\text{dB}) = G(\text{dB})$ <b>uniquement si</b> les impédances d'entrée et de sortie sont égales (ici 50 Ω de chaque côté).</li></ul></div>
+<div class="warn"><b>Écart avec le manuscrit :</b> le corrigé écrit $g_v = 5{,}62$ parce qu'il divise les tensions arrondies. La valeur exacte est $\sqrt{32} = 5{,}66$. Le résultat en dB ne change pas.</div>
+</div></details></article>
+
+<article class="ex" data-id="1-7"><div class="exh"><h4>Exo 4 : chaîne d'amplis et incertitude</h4></div>
+<div class="en"><p>On considère la chaîne ci-dessous :</p>
+<div class="chain"><i>Pₑ →</i><span class="amp">Gain 12 dB</span><span>Atténuation 3 dB</span><span class="amp">Gain 27 dB</span><span>Atténuation 3 dB</span><span class="amp">Gain 15 dB</span><i>→ Pₛ</i></div>
+<ol type="a"><li>Calculer le niveau en sortie de la chaîne en dBm pour une puissance en entrée $P_e = -79$ dBm.</li><li>L'incertitude des amplificateurs est de ±0,21 dB et les atténuations sont mesurées à ±0,33 dB. Déterminer l'incertitude sur la puissance de sortie.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">(a) On additionne les dB</p>
+\[P_s = -79 + 12 - 3 + 27 - 3 + 15 = \boxed{-31\ \text{dBm}}\]
+<p class="st">(b) 1. Chaque incertitude en dB est convertie en incertitude relative</p>
+\[\frac{u_G}{G} = 10^{0{,}21/10} - 1 = 4{,}95\,\%,\qquad \frac{u_A}{A} = 10^{0{,}33/10} - 1 = 7{,}89\,\%\]
+<p class="st">2. En linéaire la chaîne est un produit, donc les incertitudes relatives s'additionnent quadratiquement</p>
+\[\frac{u_{P_s}}{P_s} = \sqrt{3\left(\frac{u_G}{G}\right)^2 + 2\left(\frac{u_A}{A}\right)^2} = \sqrt{3\times4{,}95^2 + 2\times7{,}89^2}\ \% = 14{,}1\,\%\]
+<p class="st">3. Retour en dB</p>
+\[10\log(1 + 0{,}141) = 0{,}57\ \text{dB}\]
+<p><span class="r">P<sub>s</sub> = −31,0 dBm ± 0,57 dB</span>, soit en mW : $P_s = 7{,}94\cdot10^{-4}\ \text{mW} \pm 1{,}12\cdot10^{-4}\ \text{mW}$.</p>
+<div class="key"><b>Pièges</b><ul><li>Il y a <b>3</b> amplis et <b>2</b> atténuateurs : compte bien les termes.</li><li>Sommer les dB linéairement ($3\times0{,}21 + 2\times0{,}33 = 1{,}29$ dB) donne le <i>pire cas</i>, pas l'incertitude statistique.</li></ul></div>
+</div></details></article>
+
+<h3 class="sec">Longueur d'onde et constante diélectrique</h3>
+<article class="ex" data-id="1-8"><div class="exh"><h4>Exo 1 : vitesse et λ</h4></div>
+<div class="en"><p>La fréquence d'une onde électromagnétique est $f = 1$ GHz. Calculer la vitesse de propagation et la longueur d'onde λ dans le vide, puis dans un diélectrique de permittivité relative $\varepsilon_r = 9$.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p>Dans le vide : $v = c = 3\cdot10^8$ m/s et $\lambda = \dfrac{c}{f} = \dfrac{3\cdot10^8}{10^9} = $ <span class="r">0,3 m</span></p>
+<p>Avec $\varepsilon_r = 9$ : $v = \dfrac{c}{\sqrt{\varepsilon_r}} = \dfrac{3\cdot10^8}{3} = $ <span class="r">10⁸ m/s</span> et $\lambda = \dfrac{v}{f} = $ <span class="r">0,1 m = 10 cm</span></p>
+<div class="key"><b>À retenir</b><ul><li>La fréquence ne change pas d'un milieu à l'autre : ce sont $v$ et $\lambda$ qui sont divisés par $\sqrt{\varepsilon_r}$.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-9"><div class="exh"><h4>Exo 2 : trouver εr</h4></div>
+<div class="en"><p>Déterminer la constante diélectrique $\varepsilon_r$ d'un milieu dans lequel la vitesse de propagation d'une onde électromagnétique est 150 000 km/s.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[\sqrt{\varepsilon_r} = \frac{c}{v} = \frac{3\cdot10^8}{1{,}5\cdot10^8} = 2 \Rightarrow \boxed{\varepsilon_r = 4}\]
+<div class="key"><b>Piège</b><ul><li>150 000 km/s = 1,5·10⁸ m/s. Convertis les km.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-10"><div class="exh"><h4>Exo 3 : temps de propagation</h4></div>
+<div class="en"><p>Calculer le temps τ mis par une onde électromagnétique pour parcourir une distance L = 30 cm dans le silicium (dont la constante diélectrique relative est $\varepsilon_r = 11$).</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+\[\tau = \frac{L}{v} = \frac{L\sqrt{\varepsilon_r}}{c} = \frac{0{,}3\times\sqrt{11}}{3\cdot10^8} = 3{,}32\cdot10^{-9}\ \text{s}\]
+<p><span class="r">τ = 3,32 ns</span></p>
+<div class="warn"><b>Écart avec le manuscrit :</b> le corrigé écrit « 3,32 ms ». C'est bien 3,32 <b>ns</b> (10⁻⁹ s).</div>
+</div></details></article>
+
+<h3 class="sec">Densités de puissance et d'énergie d'une onde électromagnétique</h3>
+<article class="ex" data-id="1-11"><div class="exh"><h4>Exo 1 : OEM de 10 kV/cm</h4></div>
+<div class="en"><p>On considère une onde électromagnétique (OEM) dont le champ électrique a une amplitude de 10 kV/cm.</p>
+<ol type="a"><li>Calculer la densité d'énergie électrique et la densité d'énergie de l'OEM par unité de volume dans l'air.</li><li>Calculer la puissance transportée par unité de surface par l'OEM.</li><li>Faire les mêmes calculs dans un diélectrique en polyéthylène ($\varepsilon_r = 2{,}25$).</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">Conversion (et repère : le claquage de l'air se produit vers 30 kV/cm, ici on est en dessous)</p>
+\[E = 10\ \text{kV/cm} = \frac{10^4\ \text{V}}{10^{-2}\ \text{m}} = 10^6\ \text{V/m}\]
+<p class="st">(a) Densités d'énergie dans l'air</p>
+\[w_e = \tfrac12\varepsilon_0 E^2 = \tfrac12\times8{,}85\cdot10^{-12}\times10^{12} = 4{,}43\ \text{J/m}^3\]
+<p>L'énergie magnétique est égale à l'énergie électrique, donc pour l'OEM : $w = 2w_e = \varepsilon_0E^2 = $ <span class="r">8,85 J/m³</span></p>
+<p class="st">(b) Densité de puissance</p>
+\[S = v\,w = 3\cdot10^8\times8{,}85 = \boxed{2{,}66\cdot10^9\ \text{W/m}^2} = 2{,}66\cdot10^5\ \text{W/cm}^2\]
+<p>Même si l'énergie stockée est faible, une OEM transporte beaucoup de puissance parce qu'elle va à la vitesse de la lumière. Ordre de grandeur : un champ « normal » de 135 V/m correspond à $S \approx 50$ W/m².</p>
+<p class="st">(c) Polyéthylène, εr = 2,25</p>
+\[w = \varepsilon_0\varepsilon_rE^2 = 2\times\tfrac12\times8{,}85\cdot10^{-12}\times2{,}25\times10^{12} = 19{,}9\ \text{J/m}^3\]
+\[v = \frac{c}{\sqrt{2{,}25}} = 2\cdot10^8\ \text{m/s} \Rightarrow S = v\,w = 3{,}98\cdot10^9\ \text{W/m}^2\]
+<div class="key"><b>À retenir</b><ul><li>Le corrigé utilise l'amplitude (valeur crête) de E. En valeur <i>moyenne</i> sur une période, il faudrait diviser par 2.</li><li>Dans un diélectrique, $w$ est multiplié par $\varepsilon_r$ et $v$ est divisé par $\sqrt{\varepsilon_r}$, donc $S$ est multipliée par $\sqrt{\varepsilon_r}$ (ici ×1,5).</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="1-12"><div class="exh"><h4>Exo 2 : émetteur isotrope 2,4 GHz</h4></div>
+<div class="en"><p>Un émetteur isotrope rayonne autour de 2,4 GHz une puissance de 1 W. En supposant que l'antenne a une petite dimension, calculer la densité de puissance et le champ E à 4 cm et à 1 m.</p></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">La puissance se répartit sur une sphère de rayon r</p>
+\[S = \frac{P}{4\pi r^2} = \frac{1}{4\pi(4\cdot10^{-2})^2} = 49{,}7\ \text{W/m}^2\quad(r = 4\ \text{cm})\]
+<p class="st">On retrouve E à partir de S = v·w = c ε₀ E² (dans l'air)</p>
+\[E = \sqrt{\frac{S}{c\,\varepsilon_0}} = \sqrt{\frac{49{,}7}{3\cdot10^8\times8{,}85\cdot10^{-12}}} = 137\ \text{V/m}\]
+<p>À 4 cm : <span class="r">S = 49,7 W/m², E = 137 V/m</span>, ce qui est dans la norme.</p>
+<p>À 1 m : $S = \dfrac{1}{4\pi} = $ <span class="r">0,0796 W/m²</span> et <span class="r">E = 5,47 V/m</span></p>
+<div class="key"><b>À retenir</b><ul><li>$S \propto 1/r^2$ mais $E \propto 1/r$. Ici la distance est multipliée par 25, donc E est divisé par 25.</li><li>$c\varepsilon_0 = 1/377$, d'où la forme pratique $S = E^2/377$.</li></ul></div>
+<div class="warn"><b>Écart avec le manuscrit :</b> le corrigé indique 0,076 W/m² à 1 m. La valeur exacte est 1/(4π) = 0,0796 W/m². Le champ (5,47 V/m) est correct.</div>
+</div></details></article>
+</section>
+
+<!-- ======================= TD2 ======================= -->
+<section class="td" id="s-td2">
+<div class="tdh"><div><h2>TD 2 : Propagation sur des lignes sans pertes</h2><div class="sub">Méthode du tableau (diagramme de réflexions), échelon et impulsion</div></div>
+<div class="tools"><button data-all="open">Tout déplier</button><button data-all="close">Tout replier</button></div></div>
+<div class="prog"><i></i></div>
+<details class="fiche" open><summary>Fiche formules TD 2</summary><div class="grid">
+<div><h4>Coefficients de réflexion</h4><ul>
+<li>$\Gamma = \dfrac{R - R_c}{R + R_c}$, à calculer <b>aux deux bouts</b> : $\Gamma_A$ avec $R_g$, $\Gamma_B$ avec $R$</li>
+<li>Court-circuit : Γ = −1. Circuit ouvert : Γ = +1. Charge adaptée ($R = R_c$) : Γ = 0</li></ul>
+<h4>Départ</h4><ul>
+<li>À $t = 0^+$, la ligne « vue » depuis A vaut $R_c$, d'où le pont diviseur $V_A(0^+) = E_g\dfrac{R_c}{R_c + R_g}$</li>
+<li>$\tau = \dfrac{L}{v} = \dfrac{L\sqrt{\varepsilon_r}}{c}$</li></ul></div>
+<div><h4>Méthode du tableau</h4><ul>
+<li>Une onde $V_i$ arrive sur un bout. Elle repart en $\Gamma V_i$, et la tension du bout augmente de $V_i + \Gamma V_i = (1+\Gamma)V_i$</li>
+<li><b>Échelon</b> : les ondes <b>s'accumulent</b>, la tension est la somme de toutes les ondes déjà passées</li>
+<li><b>Impulsion</b> (θ ≪ τ) : <b>rien ne s'accumule</b>, la tension ne vaut que l'onde du moment (incidente + réfléchie)</li>
+<li>A est mis à jour à 0, 2τ, 4τ… ; B à τ, 3τ, 5τ… ; le milieu M à τ/2, 3τ/2…</li></ul></div>
+<div><h4>Vérification</h4><ul>
+<li>Régime final (échelon) : la ligne n'est plus qu'un fil, donc $V_\infty = E_g\dfrac{R}{R + R_g}$</li>
+<li>Avec |Γ| = 1 aux deux bouts, l'oscillation ne s'amortit jamais</li></ul></div>
+</div></details>
+
+<div class="ex" style="background:var(--sol)"><div class="en"><p><b>Contexte commun.</b> Le circuit de la figure 1 comprend :</p>
+<ul><li>un générateur placé en entrée de ligne (à gauche) dont le modèle de Thévenin est constitué d'une source de tension continue $E_g$ et d'une résistance $R_g$ ;</li><li>une ligne de transmission, qui a une résistance caractéristique $R_c$ (on travaille en continu) ;</li><li>une résistance de charge $R$ en sortie de ligne (à droite).</li></ul>
+<p>Le temps de propagation sur la ligne est noté τ. On s'intéresse à l'évolution des tensions mesurées en entrée, en sortie et sur la ligne. Les facteurs de réflexion sont notés $\rho_A$ (ou $\Gamma_A$) et $\rho_B$ (ou $\Gamma_B$), en entrée et en sortie de ligne respectivement.</p>
+<div class="fig" id="circ"></div><div class="cap">Figure 1 : schéma de la ligne de propagation</div></div></div>
+
+<article class="ex" data-id="2-1"><div class="exh"><h4>Propagation d'un échelon de tension #1</h4></div>
+<div class="en"><p>On considère le cas où $E_g = 10$ V, $R_g = 0\ \Omega$, $R_c = 75\ \Omega$ et $R = 1$ MΩ. À l'instant t = 0, on met la source de tension continue en marche :</p>
+<ol><li>En utilisant la méthode du tableau, étudier l'évolution des tensions $V_A$ (mesurée entre A et A′) et $V_B$ (mesurée entre B et B′) en fonction du temps. On quantifiera le temps en multiples de τ.</li><li>Puis tracer les courbes de $V_A$ et $V_B$ en fonction du temps t.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">Coefficients de réflexion</p>
+\[\Gamma_A = \frac{R_g - R_c}{R_g + R_c} = \frac{0 - 75}{0 + 75} = -1,\qquad \Gamma_B = \frac{10^6 - 75}{10^6 + 75} \approx +1\]
+<p class="st">Onde de départ</p>
+\[V_A(0^+) = E_g\frac{R_c}{R_c + R_g} = 10\ \text{V}\]
+<p class="st">1. Tableau</p>
+<div class="fig" id="b1"></div>
+<p>$V_A$ reste à 10 V, ce qui est logique puisque $R_g = 0$ impose $V_A = E_g$. $V_B$ alterne entre 20 V et 0 V avec une période de 4τ.</p>
+<p class="st">2. Courbes</p>
+<div class="figs"><div class="fig" id="c1a"></div><div class="fig" id="c1b"></div></div>
+<div class="key"><b>À retenir</b><ul><li>Avec un circuit ouvert, la tension en B <b>double</b> ($1 + \Gamma_B = 2$).</li><li>Avec |Γ| = 1 aux deux bouts, aucune énergie n'est dissipée : $V_B$ oscille indéfiniment.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="2-2"><div class="exh"><h4>Propagation d'un échelon de tension #2</h4></div>
+<div class="en"><p>On considère toujours le schéma de la figure 1, mais en posant cette fois $E_g = 10$ V, $R_g = 12{,}5\ \Omega$, $R_c = 50\ \Omega$ et $R = 200\ \Omega$. Par ailleurs, la ligne a une longueur L = 40 cm et l'isolant la constituant a une permittivité relative $\varepsilon_r = 2{,}25$. À l'instant t = 0, on allume la source de tension continue.</p>
+<ol><li>Calculer le temps τ de propagation sur la ligne.</li><li>Calculer la tension initiale $V_A(0^+)$ juste après la mise en marche de la source.</li><li>En utilisant la méthode du tableau, donner l'évolution temporelle des tensions $V_A$ et $V_B$, ainsi que de la tension au milieu de la ligne.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">1.</p>\[\tau = \frac{L\sqrt{\varepsilon_r}}{c} = \frac{0{,}4\times1{,}5}{3\cdot10^8} = \boxed{2\ \text{ns}}\]
+<p class="st">2. À t = 0⁺, la ligne se comporte comme une résistance $R_c$ (pont diviseur)</p>
+\[V_A(0^+) = E_g\frac{R_c}{R_c + R_g} = 10\times\frac{50}{62{,}5} = \boxed{8\ \text{V}}\]
+<p class="st">3. Coefficients de réflexion</p>
+\[\Gamma_A = \frac{12{,}5 - 50}{12{,}5 + 50} = -0{,}6,\qquad \Gamma_B = \frac{200 - 50}{200 + 50} = +0{,}6\]
+<p>Chaque onde vaut la précédente multipliée par Γ du bout où elle se réfléchit : 8 → ×0,6 → 4,8 → ×(−0,6) → −2,88 → −1,728 → 1,037 → 0,622 → −0,373 → −0,224 → 0,134…</p>
+<div class="fig w" id="b2"></div>
+<div class="scroll"><table><thead><tr><th>t</th><th>0</th><th>τ</th><th>2τ</th><th>3τ</th><th>4τ</th><th>5τ</th><th>6τ</th><th>7τ</th><th>8τ</th><th>∞</th></tr></thead>
+<tbody><tr><td>V<sub>A</sub> (V)</td><td>8</td><td></td><td>9,92</td><td></td><td>9,23</td><td></td><td>9,48</td><td></td><td>9,39</td><td>9,41</td></tr>
+<tr><td>V<sub>B</sub> (V)</td><td>0</td><td>12,8</td><td></td><td>8,19</td><td></td><td>9,85</td><td></td><td>9,25</td><td></td><td>9,41</td></tr></tbody></table></div>
+<p>Vérification du régime final : $V_\infty = E_g\dfrac{R}{R + R_g} = 10\times\dfrac{200}{212{,}5} = 9{,}41$ V. Les deux tensions convergent bien vers cette valeur.</p>
+<p><b>Tension au milieu M.</b> Les ondes y passent à τ/2, 3τ/2, 5τ/2… et s'additionnent : 8 → 12,8 → 9,92 → 8,19 → 9,23 → 9,85 → 9,48 → 9,25 → … → 9,41 V.</p>
+<div class="figs"><div class="fig" id="c2a"></div><div class="fig" id="c2b"></div><div class="fig" id="c2m"></div></div>
+<div class="key"><b>À retenir</b><ul><li>Le signe de $\Gamma_A$ change le signe des ondes à chaque passage côté générateur, d'où les oscillations amorties autour de 9,41 V.</li><li>Pense à toujours vérifier la valeur finale avec le pont diviseur continu.</li></ul></div>
+<div class="warn"><b>Écarts avec le manuscrit :</b><br>• Dans le tableau, l'onde « 0,682 V » vaut en réalité 1,037 × 0,6 = <b>0,622 V</b> (les tensions cumulées 9,48 V et 9,25 V du manuscrit sont, elles, justes).<br>• Le tracé manuscrit de $V_M(t)$ montre les <i>amplitudes des ondes seules</i> (8 ; 4,8 ; −2,88…). Pour un <b>échelon</b>, il faut les <b>cumuler</b> : $V_M$ reste positif et converge vers 9,41 V, comme sur la courbe ci-dessus.</div>
+</div></details></article>
+
+<article class="ex" data-id="2-3"><div class="exh"><h4>Propagation d'une impulsion</h4></div>
+<div class="en"><p>On considère toujours le schéma de la figure 1, mais en posant cette fois $E_g = 10$ V, $R_g = 25\ \Omega$, $R_c = 75\ \Omega$ et $R = 150\ \Omega$. À l'instant t = 0, on met en marche la source de tension continue pendant une durée θ ≪ τ inférieure au temps de propagation, de sorte que l'on émet une impulsion. En utilisant la méthode du tableau :</p>
+<ol><li>Déterminer et tracer $V_A(t)$, $V_B(t)$ et $V_M(t)$.</li><li>Tracer le profil de tension V(x) sur la ligne pour t = τ/2, t = 1,5τ et t = 2,5τ.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">Données de départ</p>
+\[V_A(0^+) = 10\times\frac{75}{100} = 7{,}5\ \text{V},\qquad \Gamma_A = \frac{25 - 75}{100} = -0{,}5,\qquad \Gamma_B = \frac{150 - 75}{225} = \frac13\]
+<p class="st">1. Tableau (chaque impulsion dure θ, puis la tension retombe à 0)</p>
+<div class="fig w" id="b3"></div>
+<p>En chaque bout, la tension vaut uniquement « onde incidente + onde réfléchie », sans cumul :</p>
+<ul><li>B à τ : $7{,}5\times(1 + \tfrac13) = 10$ V ; à 3τ : $-1{,}25\times\tfrac43 = -1{,}67$ V ; à 5τ : 0,28 V</li>
+<li>A à 0 : 7,5 V ; à 2τ : $2{,}5\times(1 - 0{,}5) = 1{,}25$ V ; à 4τ : $-0{,}417\times0{,}5 = -0{,}21$ V</li>
+<li>M à τ/2 : 7,5 V ; 3τ/2 : 2,5 V ; 5τ/2 : −1,25 V ; 7τ/2 : −0,42 V ; 9τ/2 : 0,21 V</li></ul>
+<div class="figs"><div class="fig" id="c3a"></div><div class="fig" id="c3b"></div><div class="fig" id="c3m"></div></div>
+<p class="st">2. Profils V(x), photos de la ligne à un instant donné</p>
+<div class="figs"><div class="fig" id="p1"></div><div class="fig" id="p2"></div><div class="fig" id="p3"></div></div>
+<div class="cap">À τ/2 l'impulsion de 7,5 V est au milieu et va vers B. À 1,5τ, l'impulsion de 2,5 V revient vers A. À 2,5τ, l'impulsion de −1,25 V repart vers B.</div>
+<div class="key"><b>À retenir</b><ul><li>Pour une impulsion, on ne cumule <b>pas</b> les ondes, contrairement à l'échelon.</li><li>$\Gamma_A$ négatif inverse le signe de l'impulsion à chaque retour côté générateur.</li></ul></div>
+</div></details></article>
+</section>
+
+<!-- ======================= TD3 ======================= -->
+<section class="td" id="s-td3">
+<div class="tdh"><div><h2>TD 3 : Propagation sur des lignes avec pertes</h2><div class="sub">Atténuation dB/m et Np/m, réflectométrie impulsionnelle</div></div>
+<div class="tools"><button data-all="open">Tout déplier</button><button data-all="close">Tout replier</button></div></div>
+<div class="prog"><i></i></div>
+<details class="fiche" open><summary>Fiche formules TD 3</summary><div class="grid">
+<div><h4>Atténuation</h4><ul>
+<li>Amplitude après une longueur ℓ : $V(\ell) = V_0\,e^{-\alpha\ell}$</li>
+<li>$A_{\text{dB/m}} = \dfrac{20\log(V_0/V_\ell)}{\ell}$ et $\alpha_{\text{Np/m}} = \dfrac{\ln(V_0/V_\ell)}{\ell}$</li>
+<li>1 Np = 8,686 dB</li>
+<li>Gain linéaire en tension : $g_v = 10^{G_v/20}$, avec un <b>/20</b> parce que c'est une tension</li></ul></div>
+<div><h4>Réflectométrie</h4><ul>
+<li>L'écho revient après un <b>aller-retour</b> : $t = 2\ell/v$, donc $\ell = v\,t/2$</li>
+<li>Amplitude de l'écho : $V_{\text{écho}} = V_0\,g_v\,\Gamma_L\,g_v = V_0\,g_v^2\,\Gamma_L$</li>
+<li>$R = R_c\dfrac{1 + \Gamma}{1 - \Gamma}$</li>
+<li>Générateur adapté : pas de nouvelle réflexion en A</li></ul></div>
+<div><h4>Rappels d'impédances</h4><ul>
+<li>$Z_R = R$, $Z_C = \dfrac{1}{jC\omega} = \dfrac{-j}{C\omega}$, $Z_L = jL\omega$</li>
+<li>$\underline U = \underline Z\,\underline I$ : le module donne $|Z|$, l'argument donne $\varphi_u - \varphi_i$</li></ul></div>
+</div></details>
+
+<article class="ex" data-id="3-1"><div class="exh"><h4>Impulsion sur une ligne avec pertes, Q1 : ligne adaptée</h4></div>
+<div class="en"><p>On considère une ligne coaxiale dont la longueur est ℓ = 100 m et la résistance caractéristique $R_c = 50\ \Omega$. On supposera que cette ligne présente des pertes indépendantes de la fréquence.</p>
+<p>On ferme cette ligne sur sa résistance caractéristique ($R = R_c = 50\ \Omega$) et l'on envoie une seule impulsion à l'entrée de cette ligne. Les tensions $V_A(t)$ à l'entrée de la ligne et $V_B(t)$ à l'extrémité de la ligne, observées à l'oscilloscope, sont présentées sur la figure ci-dessous.</p>
+<div class="figs"><div class="fig" id="t3a"></div><div class="fig" id="t3b"></div></div>
+<ol type="a"><li>Calculer la valeur de la constante diélectrique relative $\varepsilon_r$ de la ligne.</li><li>Quelle est l'atténuation A de la ligne en dB/m et en Np/m ?</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">(a) L'impulsion met τ = 0,5 µs pour arriver en B</p>
+\[\tau = \frac{\ell\sqrt{\varepsilon_r}}{c} \Rightarrow \varepsilon_r = \left(\frac{c\,\tau}{\ell}\right)^2 = \left(\frac{3\cdot10^8\times0{,}5\cdot10^{-6}}{100}\right)^2 = \boxed{2{,}25}\]
+<p class="st">(b) 5 V à l'entrée, 4 V à la sortie</p>
+\[A = \frac{20\log(5/4)}{100} = \boxed{1{,}94\cdot10^{-2}\ \text{dB/m}},\qquad \alpha = \frac{\ln(5/4)}{100} = \boxed{2{,}23\cdot10^{-3}\ \text{Np/m}}\]
+<div class="key"><b>À retenir</b><ul><li>Pour vérifier : $2{,}23\cdot10^{-3}\times8{,}686 = 1{,}94\cdot10^{-2}$ ✓.</li><li>La ligne est adaptée, donc il n'y a aucun écho en $V_A$.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="3-2"><div class="exh"><h4>Impulsion sur une ligne avec pertes, Q2 : charge R ≠ Rc</h4></div>
+<div class="en"><p>On ferme cette ligne sur une résistance R différente de son impédance caractéristique $R_c$ et l'on envoie une seule impulsion à l'entrée de cette ligne. Les tensions $V_A(t)$ et $V_B(t)$ observées à l'oscilloscope, pour des temps courts, sont représentées sur la figure ci-dessous.</p>
+<div class="figs"><div class="fig" id="t3c"></div><div class="fig" id="t3d"></div></div>
+<ol type="a"><li>Calculer la valeur du coefficient de réflexion $\rho_B$ à l'extrémité de la ligne.</li><li>Quelle est la valeur de la résistance de charge R ?</li><li>On suppose que le générateur est adapté : tracer les tensions $V_A(t)$ et $V_B(t)$ jusqu'à t = 2 µs.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p class="st">(a) L'onde incidente arrive en B atténuée, donc elle vaut 4 V (comme en Q1)</p>
+\[V_B = V_i(1 + \Gamma_B) = 4 + 4\,\Gamma_B = 7\ \text{V} \Rightarrow \boxed{\Gamma_B = \frac34 = 0{,}75}\]
+<p>L'onde réfléchie vaut donc 3 V.</p>
+<p class="st">(b)</p>\[R = R_c\frac{1 + \Gamma_B}{1 - \Gamma_B} = 50\times\frac{1{,}75}{0{,}25} = \boxed{350\ \Omega}\]
+<p class="st">(c) La réflexion de 3 V revient vers A et subit la même atténuation (×4/5)</p>
+\[3\times\frac45 = 2{,}4\ \text{V},\ \text{reçue en A à } 2\tau = 1\ \mu\text{s}\]
+<p>Le générateur étant adapté, l'onde est absorbée en A et il ne se passe plus rien ensuite.</p>
+<div class="figs"><div class="fig" id="s3a"></div><div class="fig" id="s3b"></div></div>
+<div class="key"><b>Piège</b><ul><li>L'atténuation s'applique <b>aussi au retour</b> : l'écho en A vaut 2,4 V et non 3 V.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="3-3"><div class="exh"><h4>Mesure impulsionnelle de la résistance de charge depuis l'entrée de ligne</h4></div>
+<div class="en"><p>On considère une ligne avec des pertes indépendantes de la fréquence de 0,215 dB/m. On donne $R_c = 50\ \Omega$ et $\varepsilon_r = 4$. Cette ligne est fermée sur une résistance R et alimentée par un générateur d'impulsions adapté à la ligne, qui délivre à t = 0 une impulsion de durée θ = 1 ns. On observe à l'oscilloscope la tension d'entrée $V_e(t)$ reportée sur la figure ci-dessous.</p>
+<div class="fig" id="t3e"></div>
+<ol><li>Déterminer la longueur ℓ de la ligne, ainsi que son gain en tension G (en dB et en échelle linéaire).</li><li>Calculer le coefficient de réflexion $\Gamma_L$ au niveau de la charge.</li><li>En déduire la valeur de la résistance de charge R.</li><li>Est-il possible de mesurer une impédance avec cette méthode ?</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<p>Les pertes ne dépendent pas de la fréquence, donc l'impulsion reste une impulsion (elle n'est pas déformée).</p>
+<p class="st">1. L'écho arrive à 120 ns, c'est-à-dire après un aller-retour</p>
+\[\ell = v\times\frac{t}{2} = \frac{3\cdot10^8}{\sqrt4}\times\frac{120\cdot10^{-9}}{2} = \boxed{9\ \text{m}}\]
+\[A = 0{,}215\times9 = 1{,}94\ \text{dB} \Rightarrow G_v = -1{,}94\ \text{dB},\qquad g_v = 10^{G_v/20} = \boxed{0{,}80}\]
+<p class="st">2. Aller (×g<sub>v</sub>), réflexion (×Γ<sub>L</sub>), retour (×g<sub>v</sub>)</p>
+\[3{,}2 = 10\times g_v\times\Gamma_L\times g_v = 10\,g_v^2\,\Gamma_L \Rightarrow \Gamma_L = \frac{3{,}2}{10\times0{,}8^2} = \boxed{0{,}5}\]
+<p class="st">3.</p>\[R = R_c\frac{1 + \Gamma_L}{1 - \Gamma_L} = 50\times\frac{1{,}5}{0{,}5} = \boxed{150\ \Omega}\]
+<p class="st">4.</p>
+<p>Non, pas une impédance complexe en général. On n'a pas accès au plan de la charge, et avec une impulsion on n'obtient qu'un Γ réel (charge résistive). Une charge réactive déforme l'impulsion, parce que Γ dépend alors de la fréquence. Pour accéder à $\underline Z$ (module <b>et</b> phase), il faut travailler en <b>régime sinusoïdal</b>, ce qui mène à l'abaque de Smith (TD 5). Depuis l'entrée, on ne voit qu'une <i>impédance apparente</i>.</p>
+<div class="key"><b>Pièges</b><ul><li>C'est un gain <b>en tension</b>, donc on divise par 20 : $10^{-1{,}94/20} = 0{,}8$, et non $10^{-1{,}94/10}$.</li><li>Le temps de l'écho correspond à un aller-retour : on divise par 2.</li><li>L'écho est atténué deux fois : $g_v^2$.</li></ul></div>
+</div></details></article>
+</section>
+
+<!-- ======================= TD5 ======================= -->
+<section class="td" id="s-td5">
+<div class="tdh"><div><h2>TD 5 : Abaque de Smith</h2><div class="sub">Placer des points, tourner vers le générateur ou vers la charge, lire tensions et impédances</div></div>
+<div class="tools"><button data-all="open">Tout déplier</button><button data-all="close">Tout replier</button></div></div>
+<div class="prog"><i></i></div>
+<details class="fiche" open><summary>Fiche méthode : abaque de Smith</summary><div class="grid">
+<div><h4>Entrer dans l'abaque</h4><ul>
+<li>On normalise : $z = Z/R_c$, puis on place z grâce aux cercles r et aux arcs x</li>
+<li>$\Gamma = \dfrac{z-1}{z+1} = |\Gamma|e^{j\varphi}$, lu comme la distance au centre O et l'angle</li>
+<li>Admittance : $y$ est le point <b>symétrique de z par rapport à O</b>, et $Y = y/R_c$</li>
+<li>$s = \dfrac{1+|\Gamma|}{1-|\Gamma|}$ se lit sur l'axe réel à droite ($z_{\max} = s$) ; $z_{\min} = 1/s$</li></ul></div>
+<div><h4>Se déplacer sur la ligne</h4><ul>
+<li>$\Gamma(d) = \Gamma_L\,e^{-2j\beta d}$ : |Γ| est constant, on tourne sur un cercle</li>
+<li><b>Vers le générateur = sens horaire</b> ; vers la charge = sens trigo</li>
+<li><b>0,5 λ = un tour complet</b>. On enlève les demi-longueurs d'onde entières : $L \bmod 0{,}5\lambda$</li>
+<li>Graduations extérieures « wavelengths toward generator / load » : on ajoute le déplacement à la lecture de départ</li></ul></div>
+<div><h4>Tensions</h4><ul>
+<li>$V(d) = V^+\,|1+\Gamma(d)|$, sans pertes $V^+$ est le même partout</li>
+<li>Sur l'abaque, $|1+\Gamma|$ = distance O′P, où O′ est le point Γ = −1 (bord gauche) et le rayon O′O correspond à $V^+$</li>
+<li>Donc $V_P = \dfrac{O'P}{O'O}V^+$ (mesures à la règle)</li>
+<li>$V_{\max} = V^+(1+|\Gamma|)$ quand Γ est réel positif ; $V_{\min} = V^+(1-|\Gamma|)$ quand Γ est réel négatif</li>
+<li>$V^- = |\Gamma|\,V^+$</li></ul></div>
+</div></details>
+
+<article class="ex" data-id="5-1"><div class="exh"><h4>Exo 1 : Positionnement de points sur l'abaque</h4></div>
+<div class="en"><p>Une ligne de transmission sans pertes d'impédance caractéristique $R_c = 50\ \Omega$ se termine sur une charge légèrement résistive et inductive, d'impédance $\underline Z = 10 + 20j$. La longueur de la ligne est L = 3,4 m et la longueur d'onde est λ = 1 m. La tension incidente a une amplitude $V^+ = 5$ V. En utilisant l'abaque de Smith, déterminer :</p>
+<ol><li>le coefficient de réflexion en tension ρ à la charge ;</li><li>l'admittance de charge $\underline Y$ ;</li><li>l'amplitude de la tension V au niveau de la charge ;</li><li>le rapport d'ondes stationnaires s ;</li><li>l'amplitude de tension maximale $V_{\max}$ et minimale $V_{\min}$ sur la ligne ;</li><li>la distance, par rapport à la charge, du premier maximum de tension $d_{\max}$, et celle du premier minimum de tension $d_{\min}$ ;</li><li>l'impédance $\underline Z_e$ à l'entrée de la ligne ;</li><li>le coefficient de réflexion en tension $\rho_e$ à l'entrée de la ligne ;</li><li>l'admittance $\underline Y_e$ à l'entrée de la ligne ;</li><li>l'amplitude de la tension $V_e$ à l'entrée ;</li><li>les impédances apparentes maximale $Z_{\max}$ et minimale $Z_{\min}$ sur la ligne.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<div class="fig s" id="sm1"></div>
+<div class="cap">L = charge, Y = admittance (symétrique de L), E = entrée (0,4 λ vers le générateur), O′ = point Γ = −1 servant à mesurer les tensions.</div>
+<p class="st">Point de départ</p>
+\[z_L = \frac{10+20j}{50} = 0{,}2 + 0{,}4j\ \ \text{(point L)}\]
+<ol>
+<li>$\Gamma_L = \dfrac{z_L-1}{z_L+1} = -0{,}5 + 0{,}5j = $ <span class="r">$0{,}707\,e^{j135°}$</span> (l'abaque donne 0,7 ; la graduation « vers générateur » se lit à 0,062 λ)</li>
+<li>Le point Y est le symétrique de L par rapport à O : $y = 1 - 2j$, d'où $\underline Y = y/R_c = $ <span class="r">0,02 − 0,04j S</span></li>
+<li>$V_L = V^+|1+\Gamma_L| = 5\times0{,}707 = $ <span class="r">3,54 V</span> (à la règle : $\tfrac{O'L}{O'O}V^+ = \tfrac{6}{8{,}3}\times5 \approx 3{,}6$ V)</li>
+<li>$s = \dfrac{1+0{,}707}{1-0{,}707} = $ <span class="r">5,8</span> (lecture SWR ≈ 5,9 avec le rayon de ρ)</li>
+<li>$V_{\max} = 5\times1{,}707 = $ <span class="r">8,5 V</span> et $V_{\min} = 5\times0{,}293 = $ <span class="r">1,46 V</span></li>
+<li>Le maximum est atteint quand Γ est réel positif (angle 0°, graduation 0,25 λ) et le minimum quand Γ est réel négatif (graduation 0,5 λ ≡ 0) :<br>
+$d_{\max} = (0{,}25 - 0{,}062)\lambda = 0{,}188\lambda = $ <span class="r">18,8 cm</span> ; $d_{\min} = (0{,}5 - 0{,}062)\lambda = 0{,}438\lambda = $ <span class="r">43,8 cm</span></li>
+<li>On se déplace de 3,4 m = 3,4 λ vers le générateur, soit $3{,}4/0{,}5 = 6{,}8$ tours. On ignore les 6 tours complets, il reste $0{,}8\times0{,}5\lambda = 0{,}4\lambda$. Graduation d'arrivée : $0{,}062 + 0{,}4 = 0{,}462$. On lit alors $z_e = 0{,}18 - 0{,}23j$, d'où $\underline Z_e = $ <span class="r">9 − 12j Ω</span></li>
+<li>$\Gamma_e = 0{,}707\,e^{j(135° - 288°)} = $ <span class="r">$0{,}707\,e^{-j153°}$</span> (car $0{,}4\lambda \times 720°/\lambda = 288°$)</li>
+<li>$y_e = 2{,}1 + 2{,}7j$ (symétrique de E), d'où $\underline Y_e = $ <span class="r">0,042 + 0,054j S</span></li>
+<li>$V_e = V^+|1+\Gamma_e| = $ <span class="r">2,45 V</span> (à la règle : $\tfrac{4{,}1}{8{,}3}\times5 = 2{,}47$ V)</li>
+<li>$z_{\max} = s = 5{,}8 \Rightarrow$ <span class="r">Z<sub>max</sub> ≈ 290 Ω</span> ; $z_{\min} = 1/s = 0{,}17 \Rightarrow$ <span class="r">Z<sub>min</sub> ≈ 8,6 Ω</span></li></ol>
+<div class="key"><b>À retenir</b><ul><li>La vraie difficulté est d'entrer dans l'abaque : on normalise par $R_c$ avant tout.</li><li>Le déplacement en λ se convertit en angle : $\Delta\varphi = 720°\times d/\lambda$, et 0,5 λ correspond à 360°.</li><li>Les impédances apparentes extrêmes sont toujours réelles : $R_c\,s$ et $R_c/s$.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="5-2"><div class="exh"><h4>Exo 2 : Calculs de tensions</h4></div>
+<div class="en"><p>Le coefficient de réflexion mesuré à l'entrée d'une ligne sans pertes de résistance caractéristique $R_c = 50\ \Omega$ a un module de 0,65 et un argument de 116 degrés. Cette ligne de longueur 20 cm, avec $\varepsilon_r = 4$, est alimentée à la fréquence 2 GHz par un générateur adapté.</p>
+<ol><li>Calculer la valeur de l'impédance de charge placée à l'extrémité de la ligne.</li><li>Sachant que l'amplitude de la tension mesurée à l'entrée est égale à 4 V :<ol type="a"><li>calculer l'amplitude de la tension aux bornes de la charge ;</li><li>calculer l'amplitude de la tension fournie par le générateur (tension de l'onde aller) ainsi que celle de l'onde retour.</li></ol></li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<div class="fig s" id="sm2"></div>
+<div class="cap">On part de l'entrée E (Γ = 0,65∠116°) et on tourne <b>vers la charge</b> (sens trigo) de 0,167 λ, soit 120°.</div>
+<p class="st">1. Placer E et trouver la longueur électrique</p>
+<p>$\Gamma_e = 0{,}65\,e^{j116°}$, ce qui donne $z_e = 0{,}29 + 0{,}59j$ ($\underline Z_e \approx 14 + 29j\ \Omega$). Graduation « vers la charge » : 0,411.</p>
+\[\lambda = \frac{c}{\sqrt{\varepsilon_r}\,f} = \frac{3\cdot10^8}{2\times2\cdot10^9} = 7{,}5\ \text{cm},\qquad \frac{20}{7{,}5} = 2{,}667\lambda = 5\ \text{tours} + 0{,}167\lambda\]
+<p>On se déplace de 0,167 λ <b>vers la charge</b> : $0{,}411 + 0{,}167 = 0{,}578 \equiv 0{,}078$.</p>
+<p>On lit $z_L = 0{,}27 - 0{,}50j$, d'où <span class="r">Z<sub>L</sub> ≈ 14 − 25j Ω</span>, avec $\Gamma_L = 0{,}65\,e^{-j124°}$.</p>
+<p class="st">2(a) Tension sur la charge</p>
+\[V^+ = \frac{V_e}{|1+\Gamma_e|} = \frac{4}{0{,}923} = 4{,}33\ \text{V},\qquad V_L = V^+|1+\Gamma_L| = 4{,}33\times0{,}834 = \boxed{3{,}6\ \text{V}}\]
+<p>À la règle : O′E = 8 cm, O′L = 7,3 cm, O′O = 8,7 cm, d'où $V_L = \tfrac{7{,}3}{8}\times4 = 3{,}65$ V.</p>
+<p class="st">2(b) Ondes aller et retour</p>
+<p>$V^+ = \tfrac{O'O}{O'E}\times4 = $ <span class="r">4,33 V</span> (onde aller) et $V^- = |\Gamma|V^+ = 0{,}65\times4{,}33 = $ <span class="r">2,8 V</span> (onde retour)</p>
+<div class="key"><b>Piège</b><ul><li>Ici on connaît l'entrée et on cherche la charge, donc on tourne <b>vers la charge</b> (sens trigo), et non vers le générateur.</li><li>$V_e = 4$ V est la tension totale mesurée, pas $V^+$.</li></ul></div>
+</div></details></article>
+
+<article class="ex" data-id="5-3"><div class="exh"><h4>Exo 3 : Impédances et tensions en entrée et en sortie, tensions maximale et minimale</h4></div>
+<div class="en"><p>Une ligne à air d'impédance $R_c = 50\ \Omega$ est alimentée à la fréquence f = 800 MHz par un générateur adapté. Elle mesure 25 cm de longueur et se termine sur une impédance $\underline Z$. On mesure un taux d'ondes stationnaires de 9, et l'on sait que le premier minimum de tension se trouve à 14,325 cm de la charge. En utilisant l'abaque de Smith :</p>
+<ol><li>Calculer la valeur $\underline Z_L$ de l'impédance de charge ;</li><li>Calculer l'impédance $\underline Z_E$ à l'entrée de la ligne ;</li><li>Aux bornes de la charge $\underline Z_L$, on mesure une tension égale à 6 V. Calculer les tensions $V_{\min}$ et $V_{\max}$ sur la ligne, ainsi que $V_e$ à l'entrée de la ligne.</li></ol></div>
+<details class="sol"><summary><span>Corrigé</span></summary><div class="body">
+<div class="fig s" id="sm3"></div>
+<div class="cap">On part du minimum (point A, axe réel à gauche). On tourne vers la charge pour trouver L, puis du minimum vers le générateur pour trouver E. B est le maximum.</div>
+<p class="st">Comment entrer dans l'abaque ?</p>
+<p>On connaît s = 9, donc le cercle $|\Gamma| = \dfrac{s-1}{s+1} = 0{,}8$. On sait aussi qu'au minimum de tension Γ est réel négatif : c'est le point A ($z = 1/s = 0{,}11$, graduation 0).</p>
+\[\lambda = \frac{c}{f} = \frac{3\cdot10^8}{8\cdot10^8} = 37{,}5\ \text{cm}\]
+<p class="st">1. Du minimum vers la charge</p>
+<p>On se déplace de 14,325 cm, soit $\tfrac{14{,}325}{37{,}5} = 0{,}382\lambda$, vers la charge en partant de la graduation 0. Arrivée : 0,382 λ (graduation « vers la charge »).</p>
+<p>On lit $z_L = 0{,}2 + 0{,}9j$, d'où <span class="r">Z<sub>L</sub> ≈ 10 + 45j Ω</span>, avec $\Gamma_L = 0{,}8\,e^{j95°}$.</p>
+<p class="st">2. Du minimum vers le générateur</p>
+<p>L'entrée est à $25 - 14{,}325 = 10{,}675$ cm du minimum, soit $0{,}285\lambda$ vers le générateur. Arrivée : 0,285 λ (graduation « vers le générateur »).</p>
+<p>On lit $z_E = 1{,}9 - 3{,}6j$, d'où <span class="r">Z<sub>E</sub> ≈ 95 − 180j Ω</span>, avec $\Gamma_E = 0{,}8\,e^{-j25°}$.</p>
+<p class="st">3. Tensions (V<sub>L</sub> = 6 V)</p>
+\[V^+ = \frac{V_L}{|1+\Gamma_L|} = \frac{6}{1{,}22} = 4{,}9\ \text{V}\]
+<p>$V_{\min} = V^+(1-0{,}8) = $ <span class="r">0,98 V</span> ; $V_{\max} = V^+(1+0{,}8) = $ <span class="r">8,8 V</span> ; $V_e = V^+|1+\Gamma_E| = $ <span class="r">8,6 V</span></p>
+<p>À la règle : O′L = 10,7 cm, O′A = 1,8 cm, O′B = 15,7 cm, O′E = 15,4 cm, d'où $V = \tfrac{O'P}{O'L}\times6$ V : 1,01 V, 8,8 V et 8,64 V.</p>
+<div class="key"><b>À retenir</b><ul><li>Le minimum de tension est un excellent point de repère : il est toujours sur l'axe réel à gauche, en $z = 1/s$.</li><li>Avec les distances O′P, tout se fait en proportions : on prend une tension connue comme référence.</li></ul></div>
+<div class="warn"><b>Petit écart :</b> le manuscrit lit $z_E = 1{,}8 - 3{,}6j$ (90 − 180j Ω). Le calcul exact donne $1{,}90 - 3{,}56j$ (95 − 178j Ω), ce qui reste dans la précision de lecture de l'abaque.</div>
+</div></details></article>
+</section>
+</main>
+<footer>D'après le PDF des TD d'Hyperfréquences 1 et ses corrigés manuscrits. Résultats recalculés : les écarts sont signalés dans les encadrés jaunes. Ta progression est enregistrée dans ce navigateur.</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const C={ink:'var(--ink)',mute:'var(--mute)',line:'var(--line)',mg:'#e0115f',bl:'#2a6df4',gr:'var(--ok)'};
+const SB=s=>String(s).replace(/([A-Za-zΓ])_(max|min|[A-Za-z])/g,'$1<tspan dy="3" font-size="0.75em">$2</tspan><tspan dy="-3"></tspan>');
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" class="svgt" text-anchor="${o.a||'middle'}" ${o.fill?`style="fill:${o.fill}"`:''} ${o.w?'font-weight="700"':''} ${o.fs?`font-size="${o.fs}"`:''} ${o.h?'stroke="var(--sol)" stroke-width="4" paint-order="stroke"':''}>${SB(s)}</text>`;
+const fmt=v=>(Math.round(v*100)/100).toString().replace('.',',');
+
+/* ---------- step / pulse chart ---------- */
+function chrono(id,o){
+  const W=360,H=170,l=46,r=14,t=22,b=30,el=document.getElementById(id);if(!el)return;
+  const x=v=>l+(W-l-r)*v/o.tmax,y=v=>t+(H-t-b)*(o.vmax-v)/(o.vmax-o.vmin);
+  const bp=new Set([0,o.tmax]);o.segs.forEach(s=>{bp.add(s[0]);bp.add(s[1])});
+  const B=[...bp].sort((a,b)=>a-b);const val=m=>{const s=o.segs.find(s=>m>s[0]&&m<s[1]);return s?s[2]:0};
+  let d=`M${x(0)} ${y(val(B[0]+1e-6))}`;
+  for(let i=0;i<B.length-1;i++){const v=val((B[i]+B[i+1])/2);d+=` V${y(v)} H${x(B[i+1])}`}
+  let g=`<line x1="${l}" y1="${y(0)}" x2="${W-r}" y2="${y(0)}" stroke="${C.mute}"/><line x1="${l}" y1="${t-6}" x2="${l}" y2="${H-b+4}" stroke="${C.mute}"/>`;
+  (o.yt||[]).forEach(v=>g+=`<line x1="${l-4}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${C.line}" stroke-dasharray="${v?'2 3':''}"/>`+T(l-7,y(v)+4,fmt(v),{a:'end'}));
+  (o.xt||[]).forEach(([v,s])=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${y(0)-3}" y2="${y(0)+3}" stroke="${C.mute}"/>`+T(x(v),H-b+17,s));
+  if(o.fin!=null)g+=`<line x1="${l}" x2="${W-r}" y1="${y(o.fin)}" y2="${y(o.fin)}" stroke="${C.gr}" stroke-dasharray="5 4"/>`+T(W-r,y(o.fin)-5,'→ '+fmt(o.fin)+' V',{a:'end',fill:C.gr});
+  (o.lab||[]).forEach(([tt,v,s])=>g+=T(x(tt),y(v)+(v<0?14:-5),s,{fs:11,fill:C.mg}));
+  g+=`<path d="${d}" fill="none" stroke="${o.col||C.mg}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g+=T(l+4,13,o.title,{a:'start',w:1})+T(W-r,H-4,o.xl||'t',{a:'end',fill:C.mute});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title}">${g}</svg>`;
+}
+
+/* ---------- bounce (lattice) diagram ---------- */
+function bounce(id,o){
+  const el=document.getElementById(id);const n=o.waves.length,st=34,top=46,W=560,H=top+n*st+26,xa=130,xb=430;
+  let g=`<defs><marker id="ar${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.mg}"/></marker></defs>`;
+  g+=T(40,20,'V_A',{w:1})+T(95,20,'t',{w:1})+T(xb+35,20,'t',{w:1})+T(xb+95,20,'V_B',{w:1});
+  g+=T(xa,38,'Γ_A = '+o.gA,{fill:C.bl,fs:12,w:1})+T(xb,38,'Γ_B = '+o.gB,{fill:C.bl,fs:12,w:1});
+  g+=`<line x1="${xa}" y1="${top-4}" x2="${xa}" y2="${H-8}" stroke="${C.ink}" stroke-width="2"/><line x1="${xb}" y1="${top-4}" x2="${xb}" y2="${H-8}" stroke="${C.ink}" stroke-width="2"/>`;
+  if(o.mid)g+=`<line x1="${(xa+xb)/2}" y1="${top-4}" x2="${(xa+xb)/2}" y2="${H-8}" stroke="${C.gr}" stroke-dasharray="4 4"/>`+T((xa+xb)/2,top-8,'M',{fill:C.gr,w:1});
+  o.waves.forEach((w,i)=>{const y0=top+i*st,y1=y0+st,lr=i%2==0,x0=lr?xa:xb,x1=lr?xb:xa;
+    g+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${C.mg}" stroke-width="1.6" marker-end="url(#ar${id})"/>`;
+    g+=T((xa+xb)/2+(lr?-40:40),y0+0.37*st-8,w,{fill:C.mg,fs:12,w:1,h:1});});
+  o.A.forEach(([tt,v],k)=>{const y=top+2*k*st+4;g+=T(95,y,tt)+T(40,y,v,{fill:C.bl,w:1})});
+  o.B.forEach(([tt,v],k)=>{const y=top+(2*k+1)*st+4;g+=T(xb+35,y,tt)+T(xb+95,y,v,{fill:C.bl,w:1})});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramme des réflexions">${g}</svg>`;
+}
+
+/* ---------- Smith chart ---------- */
+function smith(svg,o={}){
+  const S=o.size||320,cx=S/2,cy=S/2,R=S/2-(o.pad??22);
+  const P=(u,v)=>[cx+u*R,cy-v*R],G=z=>{const[a,b]=z,dr=(a+1)**2+b*b;return[((a*a+b*b)-1)/dr,(2*b)/dr]};
+  const pol=(m,deg)=>[m*Math.cos(deg*Math.PI/180),m*Math.sin(deg*Math.PI/180)];
+  const cid='cl'+Math.random().toString(36).slice(2,7);
+  let g=`<defs><clipPath id="${cid}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><marker id="m${cid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${o.ac||C.mg}"/></marker></defs>`;
+  const gs=o.grid||'var(--line)';
+  g+=`<g clip-path="url(#${cid})" fill="none" stroke="${gs}" stroke-width="${o.gw||1}">`;
+  [0.2,0.5,1,2,5].forEach(r=>{const[c]=P(r/(1+r),0);g+=`<circle cx="${c}" cy="${cy}" r="${R/(1+r)}"/>`});
+  [0.2,0.5,1,2,5].forEach(x=>[1,-1].forEach(sg=>{const[a,b]=P(1,sg/x);g+=`<circle cx="${a}" cy="${b}" r="${R/x}"/>`}));
+  g+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}"/></g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${o.rim||C.ink}" stroke-width="1.6"/>`;
+  (o.circ||[]).forEach(m=>g+=`<circle cx="${cx}" cy="${cy}" r="${m*R}" fill="none" stroke="${C.bl}" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  (o.arcs||[]).forEach(a=>{const m=a.r||a.m,e=a.a0+a.d,[x0,y0]=P(...pol(m,a.a0)),[x1,y1]=P(...pol(m,e));
+    g+=`<path d="M${x0} ${y0} A${m*R} ${m*R} 0 ${Math.abs(a.d)>180?1:0} ${a.d<0?1:0} ${x1} ${y1}" fill="none" stroke="${a.c||C.mg}" stroke-width="2.6" marker-end="url(#m${cid})"/>`;
+    if(a.t){const[tx,ty]=P(...pol(m+0.13,a.a0+a.d/2));g+=T(tx,ty+4,a.t,{fill:a.c||C.mg,fs:11,w:1})}});
+  (o.segs||[]).forEach(([p,q,c])=>{const[a,b]=P(...p),[e,f]=P(...q);g+=`<line x1="${a}" y1="${b}" x2="${e}" y2="${f}" stroke="${c}" stroke-width="2"/>`});
+  (o.pts||[]).forEach(p=>{const gm=p.z?G(p.z):p.g;const[x,y]=P(...gm);
+    g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${p.c||C.mg}" stroke="var(--card)" stroke-width="1.5"/>`+T(x+(p.dx??9),y+(p.dy??-7),p.l,{fill:p.c||C.mg,w:1,a:(p.dx??9)<0?'end':'start'})});
+  if(o.anim){const id='runner';g+=`<circle id="${id}" r="6" fill="#e0115f"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx+0.62*R*Math.cos(2.3)} ${cy-0.62*R*Math.sin(2.3)} A${0.62*R} ${0.62*R} 0 1 1 ${cx+0.62*R*Math.cos(2.31)} ${cy-0.62*R*Math.sin(2.31)}"/></circle>`}
+  svg.innerHTML=g;return{pol,G};
+}
+
+/* ---------- hero ---------- */
+smith($('#heroSmith'),{size:320,pad:14,grid:'rgba(255,255,255,.22)',rim:'#fff',gw:1,anim:1,
+  circ:[],pts:[{g:[0.62*Math.cos(2.36),0.62*Math.sin(2.36)],l:'z_L',c:'#ff7aa8'},{g:[-1,0],l:"O′",c:'#c7d0ea',dx:6,dy:16}]});
+$('#heroSmith').insertAdjacentHTML('beforeend',`<circle cx="160" cy="160" r="${0.62*146}" fill="none" stroke="#ff7aa8" stroke-width="1.5" stroke-dasharray="5 5"/><text x="160" y="312" class="svgt" text-anchor="middle" style="fill:#c7d0ea" font-size="11">vers le générateur : sens horaire</text>`);
+
+/* ---------- TD2 circuit ---------- */
+$('#circ').innerHTML=`<svg viewBox="0 0 560 170" role="img" aria-label="Circuit générateur, ligne, charge"><g stroke="currentColor" stroke-width="1.8" fill="none" style="color:var(--ink)">
+<path d="M60 40H180M60 140H180M60 40V58M60 82V100M60 124V140"/><rect x="51" y="58" width="18" height="24"/><circle cx="60" cy="112" r="12"/><path d="M60 120V104M55 109L60 104L65 109"/>
+<rect x="180" y="72" width="200" height="36" fill="var(--line)" stroke="none"/><path d="M180 72H380M180 108H380"/>
+<path d="M380 40H500V78M500 102V140H380M180 40V72M180 108V140M380 40V72M380 108V140"/><rect x="491" y="78" width="18" height="24"/>
+<path d="M150 125V60M146 66L150 60L154 66M410 125V60M406 66L410 60L414 66"/></g>
+${T(36,74,'R_g',{a:'end'})+T(36,118,'E_g',{a:'end'})+T(138,96,'V_A',{a:'end'})+T(424,96,'V_B',{a:'start'})+T(525,94,'R',{a:'start'})+T(280,95,'R_c')+T(190,32,'A')+T(190,160,'A′')+T(280,32,'M')+T(280,160,'M′')+T(370,32,'B')+T(370,160,'B′')}</svg>`;
+
+/* ---------- TD2 diagrams ---------- */
+bounce('b1',{gA:'−1',gB:'+1',waves:['+10 V','+10 V','−10 V','−10 V','+10 V','+10 V'],A:[['0','10 V'],['2τ','10 V'],['4τ','10 V'],['6τ','10 V']],B:[['τ','20 V'],['3τ','0 V'],['5τ','20 V']]});
+const tk=n=>Array.from({length:n},(_,i)=>[i+1,(i+1)+'τ']);
+chrono('c1a',{title:'V_A (V)',tmax:6,vmin:0,vmax:22,yt:[0,10,20],xt:tk(5),segs:[[0,6,10]]});
+chrono('c1b',{title:'V_B (V)',tmax:6,vmin:0,vmax:22,yt:[0,10,20],xt:tk(5),segs:[[1,3,20],[5,6,20]]});
+bounce('b2',{gA:'−0,6',gB:'+0,6',mid:1,waves:['8 V','4,8 V','−2,88 V','−1,728 V','1,037 V','0,622 V','−0,373 V','−0,224 V','0,134 V'],
+  A:[['0','8 V'],['2τ','9,92 V'],['4τ','9,23 V'],['6τ','9,48 V'],['8τ','9,39 V']],B:[['τ','12,8 V'],['3τ','8,19 V'],['5τ','9,85 V'],['7τ','9,25 V']]});
+const t10=[[2,'2τ'],[4,'4τ'],[6,'6τ'],[8,'8τ']];
+chrono('c2a',{title:'V_A (V)',tmax:10,vmin:0,vmax:14,yt:[0,4,8,12],xt:t10,fin:9.41,segs:[[0,2,8],[2,4,9.92],[4,6,9.23],[6,8,9.48],[8,10,9.39]]});
+chrono('c2b',{title:'V_B (V)',tmax:10,vmin:0,vmax:14,yt:[0,4,8,12],xt:[[1,'τ'],[3,'3τ'],[5,'5τ'],[7,'7τ'],[9,'9τ']],fin:9.41,segs:[[1,3,12.8],[3,5,8.19],[5,7,9.85],[7,9,9.25],[9,10,9.47]]});
+chrono('c2m',{title:'V_M (V), milieu de ligne',tmax:10,vmin:0,vmax:14,yt:[0,4,8,12],xt:[[0.5,'τ/2'],[2.5,'5τ/2'],[4.5,'9τ/2'],[6.5,'13τ/2'],[8.5,'17τ/2']],fin:9.41,segs:[[0.5,1.5,8],[1.5,2.5,12.8],[2.5,3.5,9.92],[3.5,4.5,8.19],[4.5,5.5,9.23],[5.5,6.5,9.85],[6.5,7.5,9.48],[7.5,8.5,9.25],[8.5,10,9.39]]});
+bounce('b3',{gA:'−0,5',gB:'+1/3',mid:1,waves:['7,5 V','2,5 V','−1,25 V','−0,417 V','0,208 V'],A:[['0','7,5 V'],['2τ','1,25 V'],['4τ','−0,21 V']],B:[['τ','10 V'],['3τ','−1,67 V']]});
+const w=.14;
+chrono('c3a',{title:'V_A (V)',tmax:6,vmin:-3,vmax:11,yt:[0,5,10],xt:tk(5),segs:[[0,w,7.5],[2,2+w,1.25],[4,4+w,-0.208]],lab:[[0.3,7.5,'7,5'],[2.3,1.25,'1,25'],[4.4,-0.2,'−0,21']]});
+chrono('c3b',{title:'V_B (V)',tmax:6,vmin:-3,vmax:11,yt:[0,5,10],xt:tk(5),segs:[[1,1+w,10],[3,3+w,-1.667],[5,5+w,0.278]],lab:[[1.3,10,'10'],[3.35,-1.67,'−1,67'],[5.35,0.28,'0,28']]});
+chrono('c3m',{title:'V_M (V)',tmax:6,vmin:-3,vmax:11,yt:[0,5,10],xt:[[0.5,'τ/2'],[1.5,'3τ/2'],[2.5,'5τ/2'],[3.5,'7τ/2'],[4.5,'9τ/2']],segs:[[.5,.5+w,7.5],[1.5,1.5+w,2.5],[2.5,2.5+w,-1.25],[3.5,3.5+w,-0.417],[4.5,4.5+w,0.208]],lab:[[0.8,7.5,'7,5'],[1.8,2.5,'2,5'],[2.85,-1.25,'−1,25']]});
+const xm=[[0,'A'],[0.5,'M'],[1,'B']];
+chrono('p1',{title:'V(x) à t = τ/2  (→ vers B)',xl:'x',tmax:1,vmin:-2,vmax:9,yt:[0,7.5],xt:xm,segs:[[0.44,0.5,7.5]]});
+chrono('p2',{title:'V(x) à t = 1,5τ  (← vers A)',xl:'x',tmax:1,vmin:-2,vmax:9,yt:[0,2.5],xt:xm,segs:[[0.5,0.56,2.5]]});
+chrono('p3',{title:'V(x) à t = 2,5τ  (→ vers B)',xl:'x',tmax:1,vmin:-2,vmax:9,yt:[-1.25],xt:xm,segs:[[0.44,0.5,-1.25]]});
+
+/* ---------- TD3 ---------- */
+const us=[[0.1,'0,1'],[0.5,'0,5'],[0.6,'0,6']];
+chrono('t3a',{title:'V_A (V)',xl:'t (µs)',tmax:0.8,vmin:0,vmax:8,yt:[0,5],xt:us,segs:[[0,0.1,5]],col:C.ink});
+chrono('t3b',{title:'V_B (V)',xl:'t (µs)',tmax:0.8,vmin:0,vmax:8,yt:[0,4],xt:us,segs:[[0.5,0.6,4]],col:C.ink});
+chrono('t3c',{title:'V_A (V)',xl:'t (µs)',tmax:0.8,vmin:0,vmax:8,yt:[0,5],xt:us,segs:[[0,0.1,5]],col:C.ink});
+chrono('t3d',{title:'V_B (V)',xl:'t (µs)',tmax:0.8,vmin:0,vmax:8,yt:[0,7],xt:us,segs:[[0.5,0.6,7]],col:C.ink});
+chrono('s3a',{title:'V_A (V)',xl:'t (µs)',tmax:2,vmin:0,vmax:8,yt:[0,2.4,5],xt:[[0.5,'0,5'],[1,'1'],[1.5,'1,5'],[2,'2']],segs:[[0,0.1,5],[1,1.1,2.4]]});
+chrono('s3b',{title:'V_B (V)',xl:'t (µs)',tmax:2,vmin:0,vmax:8,yt:[0,7],xt:[[0.5,'0,5'],[1,'1'],[1.5,'1,5'],[2,'2']],segs:[[0.5,0.6,7]]});
+chrono('t3e',{title:'V_e (V)',xl:'t (ns)',tmax:140,vmin:0,vmax:12,yt:[0,3.2,10],xt:[[1,'1'],[120,'120']],segs:[[0,1.5,10],[120,121.5,3.2]],col:C.ink});
+
+/* ---------- TD5 Smith charts ---------- */
+const mk=id=>{const d=document.getElementById(id);d.innerHTML='<svg viewBox="0 0 320 320" role="img" aria-label="Abaque de Smith"></svg>';return d.firstChild};
+const pl=(m,a)=>[m*Math.cos(a*Math.PI/180),m*Math.sin(a*Math.PI/180)];
+smith(mk('sm1'),{circ:[0.707],arcs:[{m:0.707,a0:135,d:-288,t:'0,4 λ'}],segs:[[[-1,0],pl(.707,135),C.gr]],
+  pts:[{g:pl(.707,135),l:'L',dx:-10},{g:pl(.707,-45),l:'Y',c:C.bl},{g:pl(.707,-153),l:'E',dx:-10,dy:16},{g:[.707,0],l:'V_max',c:C.gr,dx:-4,dy:-9},{g:[-1,0],l:"O′",c:C.gr,dx:-4,dy:16}]});
+smith(mk('sm2'),{circ:[0.65],arcs:[{m:0.65,a0:116,d:120,t:'0,167 λ'}],
+  pts:[{g:pl(.65,116),l:'E'},{g:pl(.65,-124),l:'L',dx:10,dy:14},{g:[-1,0],l:"O′",c:C.gr,dx:-4,dy:16}]});
+smith(mk('sm3'),{circ:[0.8],arcs:[{m:0.8,a0:180,d:275,t:'0,382 λ',c:C.mg},{m:0.8,r:0.9,a0:180,d:-205.2,t:'0,285 λ',c:C.bl}],
+  pts:[{g:[-.8,0],l:'A (min)',c:C.gr,dx:6,dy:16},{g:[.8,0],l:'B (max)',c:C.gr,dx:-6,dy:16},{g:pl(.8,95),l:'L',dy:-10},{g:pl(.8,-25),l:'E',c:C.bl,dx:10,dy:14}]});
+
+/* ---------- tabs, progress, toggles ---------- */
+let done={};try{done=JSON.parse(localStorage.getItem('hf-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hf-done',JSON.stringify(done))}catch(e){}};
+$$('.ex[data-id]').forEach(ex=>{const id=ex.dataset.id;
+  ex.querySelector('.exh').insertAdjacentHTML('beforeend',`<label><input type="checkbox" id="ck-${id}"> maîtrisé</label>`);
+  const cb=ex.querySelector('input');cb.checked=!!done[id];ex.classList.toggle('done',cb.checked);
+  cb.addEventListener('change',()=>{done[id]=cb.checked;ex.classList.toggle('done',cb.checked);save();upd()})});
+function upd(){let tot=0,ok=0;
+  $$('.td').forEach(s=>{const e=$$('.ex[data-id]',s),d=e.filter(x=>done[x.dataset.id]).length;tot+=e.length;ok+=d;
+    $('.prog i',s).style.width=(e.length?100*d/e.length:0)+'%'});
+  $('#nEx').textContent=tot;$('#nDone').textContent=ok}
+upd();
+$$('[data-all]').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.all=='open';$$('details.sol',b.closest('.td')).forEach(d=>d.open=o)}));
+function route(){const h=(location.hash||'#td1').slice(1),id=['td1','td2','td3','td5'].includes(h)?h:'td1';
+  $$('.td').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));
+  $$('nav a').forEach(a=>a.getAttribute('href')=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{route();window.scrollTo({top:$('nav').offsetTop})});route();
+}
+</script>
+</body>
+</html>
